@@ -29,6 +29,7 @@ public class Empleado {
     @Column(unique = true)
     private String correo;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @OneToOne(mappedBy = "empleado")
     private Usuario usuario;
 
