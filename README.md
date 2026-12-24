@@ -73,6 +73,8 @@ src/main/resources/static/
 ├── index.html        # Estructura y vistas
 ├── css/app.css       # Design system (tokens, temas, componentes, responsive)
 └── js/
+    ├── config.js     # Elige API real (Spring Boot) o demo sin servidor
+    ├── demo-api.js   # API simulada en localStorage para la demo en Vercel
     ├── app.js        # Estado, API REST, renderizado, POS, paleta de comandos
     └── tour.js       # Motor del recorrido guiado (spotlight + pasos)
 ```
@@ -94,6 +96,10 @@ La base de datos se llena con datos de demostración al arrancar.
 docker build -t gestiona-tu-boutique .
 docker run -p 8080:8080 gestiona-tu-boutique
 ```
+
+### Demo sin servidor (Vercel)
+
+`vercel.json` publica solo el frontend con `demo-api.js`, que simula la API de Spring Boot con el mismo contrato y guarda los datos en el navegador de cada visitante. Con el backend en marcha también se puede abrir con `/?demo=1`.
 
 ## 🔌 API REST
 

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp -r src/main/resources/static/. dist/ && echo 'window.GTB_DEMO = true;' > dist/js/config.js",
+  "outputDirectory": "dist"
+}

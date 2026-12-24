@@ -48,7 +48,7 @@
                     <div class="logo-mark">G</div>
                     <div>Gestiona tu Boutique<small>Atelier · Retail · POS</small></div>
                 </div>
-                <span class="glass-pill"><span class="live-dot"></span> Demo en vivo · API conectada</span>
+                <span class="glass-pill"><span class="live-dot"></span> <span data-demo-text="Demo interactiva · sin registro">Demo en vivo · API conectada</span></span>
             </div>
 
             <div class="hero-copy">
@@ -120,8 +120,7 @@
                 <div class="landing-foot">
                     <span>© 2026 Gestiona tu Boutique</span>
                     <span>
-                        <a href="/swagger-ui.html" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> API Docs</a>
-                        &nbsp;·&nbsp;
+                        <span data-server-only><a href="/swagger-ui.html" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> API Docs</a> &nbsp;·&nbsp;</span>
                         <a href="https://github.com/jamesquispetorres-ctrl/GemelasBoutiqueversion2026" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Código</a>
                     </span>
                 </div>
@@ -486,7 +485,7 @@
 
     <div class="modal" id="modal-cliente">
         <div class="modal-box">
-            <div class="modal-head"><div><h3>Registrar clienta</h3><p>Se guardará en la base de datos vía API REST.</p></div><button class="icon-btn sm" data-close><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-head"><div><h3>Registrar clienta</h3><p data-demo-text="Se guardará en este navegador (demo sin servidor).">Se guardará en la base de datos vía API REST.</p></div><button class="icon-btn sm" data-close><i class="fa-solid fa-xmark"></i></button></div>
             <form id="form-cliente">
                 <div class="field"><label>Segmento</label>
                     <div class="segmented" id="cli-tipo-seg" style="width:100%">
@@ -595,7 +594,7 @@
             <div style="text-align:center;margin-bottom:16px">
                 <div class="success-burst"><i class="fa-solid fa-check"></i></div>
                 <h3 style="font-size:24px">¡Venta completada!</h3>
-                <p style="color:var(--muted);font-size:13px">El ticket se registró en la base de datos.</p>
+                <p style="color:var(--muted);font-size:13px" data-demo-text="El ticket se registró en tu historial de ventas.">El ticket se registró en la base de datos.</p>
             </div>
             <div class="receipt">
                 <div class="r-head"><div class="logo-mark">G</div><strong>Gestiona tu Boutique</strong><span>RUC 20608945123 · Lima, Perú</span></div>
@@ -636,6 +635,8 @@
     <div class="toasts" id="toasts" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/demo-api.js"></script>
     <script src="/js/app.js"></script>
     <script src="/js/tour.js"></script>
 </body>

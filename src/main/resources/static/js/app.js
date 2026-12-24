@@ -1,6 +1,6 @@
 /* ==========================================================================
    Gestiona tu Boutique — App
-   Vanilla JS · consume la API REST de Spring Boot (/api/*)
+   Vanilla JS · consume la API REST de Spring Boot (/api/*) o demo-api.js
    ========================================================================== */
 (() => {
   'use strict';
@@ -119,7 +119,7 @@
     `<button class="${cls} locked" data-lock-msg="${esc(LOCK_MSG[perm])}" aria-label="Bloqueado"><i class="fa-solid ${icon}"></i></button>`;
 
   // ---------- API ----------
-  const api = {
+  const api = window.GTB_DEMO ? window.DemoApi : {
     async get(path) {
       const r = await fetch(`/api/${path}`);
       if (!r.ok) throw new Error(`GET ${path} ${r.status}`);

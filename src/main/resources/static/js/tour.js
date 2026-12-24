@@ -25,6 +25,7 @@
       view: 'dashboard', target: '[data-tour="kpis"]',
       title: 'Métricas en tiempo real',
       text: 'Ingresos, tickets, ticket promedio y clientas activas se calculan con los datos reales de la <b>API REST de Spring Boot</b>.',
+      demoText: 'Ingresos, tickets, ticket promedio y clientas activas se recalculan al instante con cada venta que registras.',
     },
     {
       view: 'dashboard', target: '[data-tour="chart"]',
@@ -69,6 +70,7 @@
       view: 'pos', target: '[data-tour="checkout"]', before: () => App.addDemoItem(),
       title: 'Cobra y emite el ticket',
       text: 'La venta se guarda en la base de datos con un <b>POST /api/ventas</b> y se genera un comprobante imprimible.',
+      demoText: 'La venta se suma al historial, descuenta el stock y genera un comprobante imprimible.',
       action: { label: 'Emitir venta de prueba', icon: 'fa-receipt', pauseFor: '#modal-ticket', run: () => App.checkout() },
     },
     {
@@ -110,6 +112,7 @@
       center: true, icon: 'fa-champagne-glasses',
       title: '¡Recorrido completado!',
       text: 'Ya conoces lo esencial. Explora libremente: todo lo que hagas se guarda en la API. Puedes repetir el recorrido con el botón <i class="fa-solid fa-circle-question"></i>.',
+      demoText: 'Ya conoces lo esencial. Explora libremente: lo que hagas se guarda solo en este navegador. Puedes repetir el recorrido con el botón <i class="fa-solid fa-circle-question"></i>.',
       next: 'Explorar por mi cuenta', last: true,
     },
   ];
@@ -238,7 +241,7 @@
   function render(s) {
     const total = STEPS.length - 2; // sin contar bienvenida y final
     const n = i;
-    const text = isMobile() && s.mobileText ? s.mobileText : s.text;
+    const text = (window.GTB_DEMO && s.demoText) || (isMobile() && s.mobileText) || s.text;
     pop.className = 'tour-pop' + (s.center ? ' center' : '');
     pop.innerHTML = `
       ${s.center ? `<div class="tp-hero"><i class="fa-solid ${s.icon}"></i></div>` : `
