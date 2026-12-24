@@ -8,9 +8,9 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
-[![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?style=flat-square&logo=render&logoColor=white)](https://gemelasboutiqueversion2026.onrender.com/)
+[![Vercel](https://img.shields.io/badge/Demo-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://gemelas-boutique-flame.vercel.app/)
 
-### [🌐 Ver demo en vivo](https://gemelasboutiqueversion2026.onrender.com/) · [🧭 Abrir con recorrido guiado](https://gemelasboutiqueversion2026.onrender.com/?tour=1)
+### [🌐 Ver demo en vivo](https://gemelas-boutique-flame.vercel.app/) · [🧭 Abrir con recorrido guiado](https://gemelas-boutique-flame.vercel.app/?tour=1)
 
 <img src="docs/screenshots/01-landing.jpg" alt="Pantalla de bienvenida" width="100%">
 
@@ -66,7 +66,7 @@
 
 **Backend** — Java 21 · Spring Boot 3.4 · Spring Data JPA · H2 en memoria · Bean Validation · OpenAPI/Swagger
 **Frontend** — HTML5 semántico · CSS moderno (custom properties, `color-mix`, grid, temas) · JavaScript ES2020 sin frameworks · Chart.js 4 · Font Awesome 6 · Fraunces + Inter
-**DevOps** — Dockerfile multi-stage · Render
+**DevOps** — Dockerfile multi-stage · Render · Vercel (demo)
 
 ```
 src/main/resources/static/
