@@ -260,6 +260,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spac
   display: grid; place-items: center;
   font-family: var(--font-display); font-size: 34px; font-style: italic; color: var(--brand);
 }
+.monogram .jbqt { width: 25px; }
 .monogram::before, .monogram::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
   border: 1.5px solid transparent; border-top-color: var(--brand); border-right-color: var(--gold);
@@ -301,11 +302,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spac
 }
 .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
-.logo-mark {
-  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(135deg, #d9bb84, #a3466f); color: #fff; font-style: italic; font-size: 20px;
-  box-shadow: 0 8px 20px -8px rgba(163, 70, 111, .8);
-}
+.jbqt { display: block; width: 100%; height: auto; }
+.logo-mark { width: 27px; flex: none; color: var(--brand); }
+.hero-top .logo { gap: 12px; }
+.hero-top .logo-mark { width: 32px; color: #f0d7a8; }
 .logo small { display: block; font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
 .glass-pill {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
@@ -676,7 +676,7 @@ details.login-details form { margin-top: 14px; animation: rise .4s var(--ease); 
 .receipt::after { bottom: -9px; }
 .receipt::before { display: none; }
 .receipt .r-head { text-align: center; margin-bottom: 14px; }
-.receipt .r-head .logo-mark { margin: 0 auto 8px; width: 44px; height: 44px; }
+.receipt .r-head .logo-mark { margin: 0 auto 8px; width: 34px; }
 .receipt .r-head strong { font-family: var(--font-display); font-size: 18px; display: block; }
 .receipt .r-head span { color: var(--muted); font-size: 11.5px; }
 .receipt .r-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }

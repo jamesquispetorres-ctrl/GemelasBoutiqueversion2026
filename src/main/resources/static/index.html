@@ -10,7 +10,7 @@
     <meta property="og:title" content="Gestiona tu Boutique — Demo interactiva">
     <meta property="og:description" content="POS, catálogo, CRM de clientas y dashboard ejecutivo. Full-stack Java 21 + Spring Boot.">
     <meta property="og:image" content="/images/boutique_hero.jpg">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23d9bb84'/><stop offset='1' stop-color='%237b2d4f'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><text x='50%' y='58%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-style='italic' font-size='38' fill='white'>G</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23d9bb84'/><stop offset='1' stop-color='%237b2d4f'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><g transform='translate(13.4 9.5) scale(.05)' fill='white' fill-rule='evenodd'><path transform='translate(-8.8 -16.5) scale(1.1)' d='M182 15H283V273C283 362 224 421 128 421C76 421 39 403 8 368L73 303C87 321 104 332 130 332C160 332 182 311 182 273ZM368 15H550C624 15 671 62 671 121C671 156 654 184 623 202C662 221 683 255 683 299C683 364 630 415 549 415H368ZM467 90V171H526C553 171 571 157 571 131C571 104 553 90 526 90ZM467 244V340H532C563 340 583 321 583 293C583 263 563 244 530 244Z'/><path transform='translate(-661.5 495.8) scale(.9)' d='M1124 336C1148 302 1162 260 1162 215C1162 98 1070 8 948 8C826 8 735 98 735 215C735 332 826 422 948 422C992 422 1032 411 1066 390L1125 449L1181 393ZM1051 263L991 203L934 259L998 322C984 329 967 332 948 332C881 332 837 283 837 215C837 146 881 97 948 97C1015 97 1058 146 1058 215C1058 232 1056 249 1051 263ZM1211 15H1557V102H1434V415H1333V102H1211Z'/></g></svg>">
 
     <script>
         // Aplica el tema guardado antes de pintar para evitar parpadeo
@@ -28,11 +28,13 @@
 </head>
 
 <body>
+    <!-- Logo JBQT: toma el color del lugar donde se usa -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="jbqt" viewBox="0 0 743 900"><g fill="currentColor" fill-rule="evenodd"><path transform='translate(-8.8 -16.5) scale(1.1)' d='M182 15H283V273C283 362 224 421 128 421C76 421 39 403 8 368L73 303C87 321 104 332 130 332C160 332 182 311 182 273ZM368 15H550C624 15 671 62 671 121C671 156 654 184 623 202C662 221 683 255 683 299C683 364 630 415 549 415H368ZM467 90V171H526C553 171 571 157 571 131C571 104 553 90 526 90ZM467 244V340H532C563 340 583 321 583 293C583 263 563 244 530 244Z'/><path transform='translate(-661.5 495.8) scale(.9)' d='M1124 336C1148 302 1162 260 1162 215C1162 98 1070 8 948 8C826 8 735 98 735 215C735 332 826 422 948 422C992 422 1032 411 1066 390L1125 449L1181 393ZM1051 263L991 203L934 259L998 322C984 329 967 332 948 332C881 332 837 283 837 215C837 146 881 97 948 97C1015 97 1058 146 1058 215C1058 232 1056 249 1051 263ZM1211 15H1557V102H1434V415H1333V102H1211Z'/></g></symbol></svg>
 
     <!-- ===================== LOADER ===================== -->
     <div id="loader" aria-hidden="true">
         <div class="loader-inner">
-            <div class="monogram">G</div>
+            <div class="monogram"><svg class="jbqt" viewBox="0 0 743 900" role="img" aria-label="JBQT"><use href="#jbqt"/></svg></div>
             <div class="loader-title">Gestiona tu Boutique</div>
             <div class="loader-status" id="loader-status">Preparando tu atelier…</div>
             <div class="progress"><span id="loader-bar"></span></div>
@@ -45,7 +47,7 @@
         <div class="landing-hero">
             <div class="hero-top">
                 <div class="logo">
-                    <div class="logo-mark">G</div>
+                    <div class="logo-mark"><svg class="jbqt" viewBox="0 0 743 900" role="img" aria-label="JBQT"><use href="#jbqt"/></svg></div>
                     <div>Gestiona tu Boutique<small>Atelier · Retail · POS</small></div>
                 </div>
             </div>
@@ -130,7 +132,7 @@
     <div id="app">
         <aside class="sidebar" id="sidebar" data-tour="sidebar">
             <div class="logo">
-                <div class="logo-mark">G</div>
+                <div class="logo-mark"><svg class="jbqt" viewBox="0 0 743 900" role="img" aria-label="JBQT"><use href="#jbqt"/></svg></div>
                 <div>Gestiona<small>tu boutique</small></div>
             </div>
 
@@ -595,7 +597,7 @@
                 <p style="color:var(--muted);font-size:13px" data-demo-text="El ticket se registró en tu historial de ventas.">El ticket se registró en la base de datos.</p>
             </div>
             <div class="receipt">
-                <div class="r-head"><div class="logo-mark">G</div><strong>Gestiona tu Boutique</strong><span>RUC 20608945123 · Lima, Perú</span></div>
+                <div class="r-head"><div class="logo-mark"><svg class="jbqt" viewBox="0 0 743 900" role="img" aria-label="JBQT"><use href="#jbqt"/></svg></div><strong>Gestiona tu Boutique</strong><span>RUC 20608945123 · Lima, Perú</span></div>
                 <div class="r-row"><span>Ticket</span><strong id="t-id">#VEN-0000</strong></div>
                 <div class="r-row"><span>Fecha</span><span id="t-fecha"></span></div>
                 <div class="r-row"><span>Clienta</span><span id="t-cliente"></span></div>
