@@ -178,7 +178,12 @@
   const toggleTheme = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 
   // ---------- Entrada / Loader ----------
-  async function enter(role = 'admin', { silent = false } = {}) {
+  const readCuentas = () => { try { return JSON.parse(localStorage.getItem('gtb-cuentas')) || {}; } catch { return {}; } };
+  // Nombre visible: el de la cuenta registrada o el de la persona de ejemplo del rol
+  const displayName = (role) => (role === 'admin' && state.cuenta) || ROLES[role].user;
+
+  async function enter(role = 'admin', { silent = false, nombre } = {}) {
+    if (nombre !== undefined || silent) state.cuenta = nombre || null;
     closeModals();
     const loader = $('#loader'), bar = $('#loader-bar');
     $('#loader-status').textContent = `Entrando como ${ROLES[role].nombre}…`;
@@ -193,7 +198,7 @@
     loader.classList.remove('active');
     renderCharts();
     if (!silent) {
-      toast(`Bienvenida, ${ROLES[role].user.split(' ')[0]} — modo ${ROLES[role].nombre}`, 'success');
+      toast(`Bienvenida, ${displayName(role).split(' ')[0]} — modo ${ROLES[role].nombre}`, 'success');
       if (!localStorage.getItem('gtb-tour-done')) setTimeout(() => $('#tour-prompt').classList.add('show'), 1400);
     }
   }
@@ -207,10 +212,10 @@
   function setRole(role) {
     state.role = role;
     const r = ROLES[role];
-    $('#user-name').textContent = r.user;
+    $('#user-name').textContent = displayName(role);
     $('#user-role').textContent = r.nombre;
-    $('#user-avatar').textContent = initials(r.user);
-    $('#user-avatar').setAttribute('style', avatarStyle(r.user));
+    $('#user-avatar').textContent = initials(displayName(role));
+    $('#user-avatar').setAttribute('style', avatarStyle(displayName(role)));
     $('#role-pill-ic').className = `fa-solid ${r.icon}`;
     $('#role-pill-lbl').textContent = r.nombre;
     $$('[data-roles]').forEach((el) => {
@@ -318,7 +323,7 @@
     sparkline($('#spark-tickets'), week.map((d) => d.count), css.getPropertyValue('--gold').trim());
 
     const h = new Date().getHours();
-    $('#greeting').textContent = (h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches') + ', ' + ROLES[state.role].user.split(' ')[0];
+    $('#greeting').textContent = (h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches') + ', ' + displayName(state.role).split(' ')[0];
 
     // recientes
     const recent = [...v].sort((a, b) => new Date(b.fecha) - new Date(a.fecha)).slice(0, 5);
@@ -870,10 +875,33 @@
     });
 
     $('#btn-start-tour').addEventListener('click', async () => { await enter('admin', { silent: true }); window.Tour.start(); });
-    $('#login-form').addEventListener('submit', (e) => {
+    // El registro vive en este navegador: guarda nombre y correo, nunca la contraseña
+    const setSignup = (on) => {
+      $('#login-form').classList.toggle('signup', on);
+      $('#login-nombre').required = on;
+      $('#login-email').value = on ? '' : 'admin@gemelasboutique.com';
+      $('#login-pass').value = on ? '' : 'demo1234';
+      $('#login-divider').textContent = on ? 'o crea tu cuenta' : 'o inicia sesión';
+      $('#login-submit').textContent = on ? 'Crear mi cuenta' : 'Iniciar sesión';
+      $('#signup-text').textContent = on ? '¿Ya tienes cuenta?' : '¿Aún no tienes cuenta?';
+      $('#signup-toggle').textContent = on ? 'Inicia sesión' : 'Regístrate';
+    };
+    $('#signup-toggle').addEventListener('click', () => {
+      const on = !$('#login-form').classList.contains('signup');
+      setSignup(on);
+      $(on ? '#login-nombre' : '#login-email').focus();
+    });
+    $('#login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const m = $('#login-email').value.toLowerCase();
-      enter(/supervis/.test(m) ? 'supervisora' : /(asesora|vendedora|cajera|pos)/.test(m) ? 'vendedora' : 'admin');
+      const m = $('#login-email').value.trim().toLowerCase();
+      const cuentas = readCuentas();
+      if ($('#login-form').classList.contains('signup')) {
+        cuentas[m] = $('#login-nombre').value.trim();
+        localStorage.setItem('gtb-cuentas', JSON.stringify(cuentas));
+      }
+      const nombre = Object.hasOwn(cuentas, m) ? cuentas[m] : null;
+      await enter(nombre ? 'admin' : /supervis/.test(m) ? 'supervisora' : /(asesora|vendedora|cajera|pos)/.test(m) ? 'vendedora' : 'admin', { nombre });
+      setSignup(false);
     });
     $('#menu-btn').addEventListener('click', openSidebar);
     $('#scrim').addEventListener('click', closeSidebar);
