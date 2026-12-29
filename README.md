@@ -22,14 +22,13 @@
 
 | | Módulo | Detalle |
 |---|---|---|
-| 🧭 | **Recorrido guiado interactivo** | Tour de 17 pasos con *spotlight* propio (sin librerías): navega entre módulos, resalta cada sección y ejecuta acciones reales (añadir prenda, emitir una venta). Teclado ← → Esc, barra de progreso y versión *bottom-sheet* en móvil. |
+| 🧭 | **Recorrido guiado interactivo** | Tour de 16 pasos con *spotlight* propio (sin librerías): navega entre módulos, resalta cada sección y ejecuta acciones reales (añadir prenda, emitir una venta). Teclado ← → Esc, barra de progreso y versión *bottom-sheet* en móvil. |
 | 📊 | **Dashboard ejecutivo** | KPIs con animación *count-up*, sparklines, comparativa vs. semana anterior, gráfico de ingresos de 7 días y dona por segmento (Chart.js), ranking del equipo. |
 | 🛍️ | **Punto de venta (POS)** | Catálogo visual con filtros por colección y búsqueda, carrito con cantidades, método de pago, IGV 18 % automático, control de stock y ticket imprimible. |
 | 👑 | **CRM de clientas** | Segmentos VIP / Regular / Mayorista, total comprado por clienta, contacto directo por WhatsApp. |
 | 👩‍💼 | **Equipo y cuentas** | Tarjetas de colaboradoras con ventas generadas y estado de cuenta; cuentas de acceso vinculadas. |
 | 🗂️ | **Catálogo y colecciones** | Crear, renombrar y eliminar colecciones (ícono y color propios), editar prendas, ajustar stock con alertas de *stock bajo*; el POS no vende más de lo disponible. |
 | 🔐 | **Roles y permisos** | Las tres venden; lo sensible se restringe por rol. Si una asesora quiere anular una venta, se pide el **código de la supervisora** (demo: `2468`). |
-| 💳 | **Planes SaaS** | Precios mensual/anual con selector de plan. |
 | ⌨️ | **Paleta de comandos** | `Ctrl + K` para saltar a cualquier módulo, clienta o prenda. |
 | 🌗 | **Modo claro / oscuro** | Respeta la preferencia del sistema y la recuerda. |
 | 📤 | **Exportar CSV** | Historial de ventas listo para Excel. |
@@ -48,7 +47,7 @@
 | Ver equipo | ✅ | ✅ | ❌ |
 | Agregar / eliminar colaboradoras | ✅ | ❌ | ❌ |
 | Dashboard y métricas | ✅ | ❌ | ❌ |
-| Cuentas de acceso y plan de suscripción | ✅ | ❌ | ❌ |
+| Cuentas de acceso | ✅ | ❌ | ❌ |
 
 > Los permisos se aplican en la interfaz para la demo; en producción se replicarían en el backend con Spring Security.
 

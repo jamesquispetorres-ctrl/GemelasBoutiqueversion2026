@@ -47,11 +47,10 @@
     equipo: ['Equipo', 'Colaboradoras del atelier'],
     usuarios: ['Cuentas de acceso', 'Seguridad'],
     catalogo: ['Catálogo', 'Colecciones e inventario'],
-    planes: ['Planes', 'Membresías'],
   };
   // Permisos por rol (patrón habitual en POS retail: todas venden; lo sensible lo autoriza la supervisora)
   const PERMS = {
-    admin: ['anular', 'clientes.borrar', 'catalogo', 'equipo.gestionar', 'ventas.todas', 'planes'],
+    admin: ['anular', 'clientes.borrar', 'catalogo', 'equipo.gestionar', 'ventas.todas'],
     supervisora: ['anular', 'clientes.borrar', 'catalogo', 'ventas.todas'],
     vendedora: [],
   };
@@ -60,7 +59,6 @@
     'clientes.borrar': 'Eliminar clientas requiere rol de supervisora o administradora',
     catalogo: 'El catálogo lo gestionan la supervisora y la administradora',
     'equipo.gestionar': 'Solo la administradora gestiona el equipo',
-    planes: 'Solo la administradora puede cambiar el plan de suscripción',
   };
   // Código de autorización de la supervisora (demo)
   const SUPERVISOR_PIN = '2468';
@@ -89,11 +87,6 @@
     { id: 9, nombre: 'Bolso Mini Noir', categoria: 'Bolsos', desc: 'Piel napa — Cadena dorada', precio: 279, color: '#2a2326', stock: 9 },
     { id: 10, nombre: 'Falda Plisada Lila', categoria: 'Tendencia', desc: 'Midi — Gasa plisada', precio: 159, color: '#b9a3df', stock: 11 },
   ];
-  const PLANS = [
-    { id: 'esencial', name: 'Atelier Esencial', desc: 'Para diseñadoras independientes con un punto de venta.', m: 129, a: 96, features: ['2 asesoras en caja', 'Hasta 500 clientas', 'Tickets y boletas express', 'Reporte mensual de ventas'] },
-    { id: 'pro', name: 'Boutique Pro', desc: 'La solución completa para boutiques con alto flujo.', m: 289, a: 216, features: ['8 asesoras y supervisoras', 'Clientas ilimitadas', 'POS táctil avanzado', 'Programa de puntos VIP', 'Métricas en tiempo real'], popular: true },
-    { id: 'imperial', name: 'Franquicia Imperial', desc: 'Para marcas multitienda y casas de alta costura.', m: 549, a: 410, features: ['Tiendas ilimitadas', 'Recomendador con IA', 'Facturación electrónica SUNAT', 'Asesor dedicado 24/7', 'App móvil VIP'] },
-  ];
 
   const state = {
     role: 'admin',
@@ -106,8 +99,6 @@
     pay: 'Efectivo',
     filterCat: 'Todas',
     clienteSeg: '',
-    plan: localStorage.getItem('gtb-plan') || 'pro',
-    cycle: 'mensual',
     loaded: false,
     charts: {},
   };
@@ -262,7 +253,6 @@
     renderClientes();
     renderEquipo();
     renderUsuarios();
-    renderPlans();
     fillSelects();
   }
 
@@ -594,24 +584,6 @@
     }).join('') : `<tr><td colspan="6" class="table-empty"><i class="fa-solid fa-id-card"></i>No hay cuentas de acceso</td></tr>`;
   }
 
-  // ---------- Planes ----------
-  function renderPlans() {
-    $('#plans').innerHTML = PLANS.map((p) => {
-      const price = state.cycle === 'mensual' ? p.m : p.a;
-      const current = state.plan === p.id;
-      return `<div class="card plan ${p.popular ? 'featured' : ''}">
-        ${p.popular ? '<span class="badge badge-gold ribbon"><i class="fa-solid fa-star"></i> Más popular</span>' : ''}
-        <h3>${p.name}</h3>
-        <p class="desc">${p.desc}</p>
-        <div class="price"><span>S/</span><strong>${price}</strong><span>/ mes${state.cycle === 'anual' ? ' · anual' : ''}</span></div>
-        <ul>${p.features.map((f) => `<li><i class="fa-solid fa-circle-check"></i>${f}</li>`).join('')}</ul>
-        <button class="btn btn-block ${current ? 'btn-ghost' : p.popular ? 'btn-gold' : 'btn-primary'} ${!current && !can('planes') ? 'locked' : ''}" data-lock-msg="${LOCK_MSG.planes}" data-plan="${p.id}" ${current ? 'disabled' : ''}>
-          ${current ? '<i class="fa-solid fa-check"></i> Plan actual' : 'Elegir ' + p.name}
-        </button>
-      </div>`;
-    }).join('');
-  }
-
   // ---------- Selects ----------
   const colorChips = (sel) => COLORS.map((c) => `<button type="button" class="chip swatch-chip ${c === sel ? 'active' : ''}" data-color="${c}" style="--c:${c}" aria-label="Color ${c}"></button>`).join('');
   function fillSelects() {
@@ -851,11 +823,6 @@
       }
       if (t.dataset.pay) { state.pay = t.dataset.pay; $$('.pay-method').forEach((b) => b.classList.toggle('active', b === t)); return; }
       if (t.dataset.del) return deleteRecord(t.dataset.del, t.dataset.id);
-      if (t.dataset.plan) {
-        state.plan = t.dataset.plan; localStorage.setItem('gtb-plan', state.plan); renderPlans();
-        return toast(`¡Plan ${PLANS.find((p) => p.id === state.plan).name} activado!`, 'success');
-      }
-      if (t.dataset.cycle) { state.cycle = t.dataset.cycle; $$('#seg-billing button').forEach((b) => b.classList.toggle('active', b === t)); return renderPlans(); }
       if (t.dataset.f !== undefined && t.closest('#seg-clientes')) { state.clienteSeg = t.dataset.f; $$('#seg-clientes button').forEach((b) => b.classList.toggle('active', b === t)); return renderClientes(); }
       if (t.dataset.v && t.closest('#cli-tipo-seg')) { $$('#cli-tipo-seg button').forEach((b) => b.classList.toggle('active', b === t)); return; }
       if (t.dataset.color) { $$('.chip', t.parentElement).forEach((b) => b.classList.toggle('active', b === t)); return; }
@@ -1021,7 +988,6 @@
     fillSelects();
     renderProducts();
     renderCart();
-    renderPlans();
     loadAll();
     // Deep link: ?tour=1 abre la demo guiada directamente
     if (new URLSearchParams(location.search).get('tour') === '1') $('#btn-start-tour').click();

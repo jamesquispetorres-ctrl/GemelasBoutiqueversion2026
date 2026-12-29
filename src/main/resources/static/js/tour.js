@@ -13,7 +13,7 @@
       center: true, icon: 'fa-wand-magic-sparkles',
       title: 'Bienvenida a Gestiona tu Boutique',
       text: 'En <b>2 minutos</b> te muestro cómo una boutique vende, controla su catálogo, fideliza clientas y mide su negocio. Puedes usar las flechas del teclado.',
-      chapters: ['Dashboard', 'Punto de venta', 'Ventas', 'Clientas', 'Equipo', 'Catálogo', 'Roles', 'Planes'],
+      chapters: ['Dashboard', 'Punto de venta', 'Ventas', 'Clientas', 'Equipo', 'Catálogo', 'Roles'],
       next: 'Comenzar',
     },
     {
@@ -101,12 +101,7 @@
     {
       view: 'equipo', target: ['[data-tour="role"]', '.role-pill'],
       title: 'Roles y permisos',
-      text: 'Todas venden, pero cada rol tiene sus límites:<ul class="tour-roles"><li><b>Administradora</b>: todo, incluidas métricas, cuentas y planes.</li><li><b>Supervisora</b>: anula ventas y gestiona el catálogo.</li><li><b>Asesora</b>: vende y ve solo sus tickets. Para anular uno necesita el <b>código de la supervisora</b>.</li></ul>Pruébalo tocando tu perfil.',
-    },
-    {
-      view: 'planes', target: '[data-tour="plans"]',
-      title: 'Planes de suscripción',
-      text: 'Modelo SaaS con facturación mensual o anual. Elige un plan y la boutique lo activa al instante.',
+      text: 'Todas venden, pero cada rol tiene sus límites:<ul class="tour-roles"><li><b>Administradora</b>: todo, incluidas métricas y cuentas.</li><li><b>Supervisora</b>: anula ventas y gestiona el catálogo.</li><li><b>Asesora</b>: vende y ve solo sus tickets. Para anular uno necesita el <b>código de la supervisora</b>.</li></ul>Pruébalo tocando tu perfil.',
     },
     {
       center: true, icon: 'fa-champagne-glasses',
